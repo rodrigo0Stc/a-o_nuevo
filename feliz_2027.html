@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feliz Fin de Año, Mi Amor ✦</title>
+<meta name="description" content="Un pequeño regalo para despedir el año juntos." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PALETA — Oro rosa & oro viejo sobre negro cálido
+   ============================================================ */
+:root{
+  --rose-1:#f7e7e3;
+  --rose-2:#e8b4b8;
+  --rose-3:#b76e79;
+  --rose-4:#7d3f4a;
+  --gold:  #d4af37;
+  --gold-2:#f5e6b8;
+  --bg-1:#0b0608;
+  --bg-2:#170d11;
+  --bg-3:#1f1216;
+  --txt:#efe0dc;
+  --txt-dim:#b9a3a0;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --script:'Great Vibes', cursive;
+  --sans:'Montserrat', system-ui, sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(183,110,121,.18), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(212,175,55,.08), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(183,110,121,.15), transparent 65%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+  background-attachment: fixed;
+  color: var(--txt);
+  font-family: var(--serif);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Velo de grano + viñeta para dar elegancia */
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%);
+  z-index: 3;
+  mix-blend-mode: multiply;
+}
+
+/* Lienzo de partículas y fuegos artificiales */
+#fx{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main{ position: relative; z-index: 2; }
+
+/* ============================================================
+   TIPOGRAFÍA DECORATIVA
+   ============================================================ */
+.gradient-text{
+  background: linear-gradient(100deg,
+    #f7e7d3 0%, #e8b4b8 18%, #b76e79 36%,
+    #d4af37 54%, #f5e6b8 68%, #e8b4b8 84%, #f7e7d3 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 9s linear infinite;
+}
+@keyframes shimmer{
+  to{ background-position: 300% 0; }
+}
+
+.ornament{
+  display:flex; align-items:center; justify-content:center;
+  gap: 1rem;
+  color: var(--gold);
+  font-size: .8rem;
+  letter-spacing: .4em;
+  opacity: .75;
+  margin: 1.5rem 0;
+}
+.ornament::before,
+.ornament::after{
+  content:"";
+  height:1px; width: clamp(40px, 12vw, 120px);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height: 100vh;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 6rem 1.5rem 4rem;
+  position: relative;
+}
+
+.hero__kicker{
+  font-family: var(--sans);
+  font-size: clamp(.62rem, 1.6vw, .78rem);
+  letter-spacing: .55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeUp 1.2s .2s forwards cubic-bezier(.2,.7,.2,1);
+  margin-bottom: 2rem;
+}
+
+.hero__script{
+  font-family: var(--script);
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  color: var(--rose-2);
+  line-height: 1;
+  opacity: 0;
+  animation: fadeUp 1.2s .5s forwards cubic-bezier(.2,.7,.2,1);
+  text-shadow: 0 0 40px rgba(232,180,184,.35);
+}
+
+.hero__title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 12vw, 8rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin: .3rem 0 .8rem;
+  perspective: 800px;
+}
+.hero__title .ch{
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(70px) rotateX(-55deg);
+  animation: riseIn .95s forwards cubic-bezier(.2,.75,.25,1);
+  will-change: transform, opacity;
+}
+.hero__title .space{ width: .35em; }
+
+@keyframes riseIn{
+  to{ opacity:1; transform: translateY(0) rotateX(0); }
+}
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(28px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.hero__sub{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
+  color: var(--txt-dim);
+  max-width: 34ch;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 1.3s 1.6s forwards cubic-bezier(.2,.7,.2,1);
+  margin-top: .5rem;
+}
+
+.scroll-hint{
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--sans);
+  font-size: .58rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeUp 1.2s 2.4s forwards;
+}
+.scroll-hint span{
+  display:block; width:1px; height:44px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: pulseLine 2.4s ease-in-out infinite;
+}
+@keyframes pulseLine{
+  0%,100%{ transform: scaleY(.35); opacity:.4; }
+  50%{ transform: scaleY(1); opacity:1; }
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+section{
+  padding: clamp(4rem, 11vh, 8rem) 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+  text-align: center;
+  line-height: 1.1;
+}
+.section-lead{
+  text-align: center;
+  font-family: var(--sans);
+  font-size: clamp(.72rem, 1.8vw, .82rem);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--txt-dim);
+  margin-top: .9rem;
+}
+
+/* ============================================================
+   CUENTA REGRESIVA
+   ============================================================ */
+.countdown{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(.8rem, 3vw, 2rem);
+  margin-top: 3rem;
+}
+.cd-unit{
+  min-width: clamp(70px, 18vw, 118px);
+  padding: 1.4rem .6rem 1.1rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+  border: 1px solid rgba(212,175,55,.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -22px rgba(0,0,0,.9),
+              inset 0 1px 0 rgba(255,255,255,.07);
+  position: relative;
+  overflow: hidden;
+}
+.cd-unit::before{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 30%, rgba(247,231,227,.10) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sweep 6s ease-in-out infinite;
+}
+@keyframes sweep{
+  0%,60%{ transform: translateX(-120%); }
+  100%{ transform: translateX(120%); }
+}
+.cd-num{
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  line-height: 1;
+  display:block;
+  font-variant-numeric: tabular-nums;
+  transition: transform .28s cubic-bezier(.2,1.6,.4,1);
+}
+.cd-num.tick{ transform: scale(1.14); }
+.cd-label{
+  display:block;
+  margin-top: .55rem;
+  font-family: var(--sans);
+  font-size: .58rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .85;
+}
+.countdown-done{
+  text-align:center;
+  font-family: var(--script);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  margin-top: 1rem;
+}
+
+/* ============================================================
+   CARTA
+   ============================================================ */
+.letter{
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.4rem, 5vw, 3.6rem);
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+  border: 1px solid rgba(212,175,55,.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,1),
+              inset 0 1px 0 rgba(255,255,255,.07);
+}
+.letter::before,
+.letter::after{
+  content:"";
+  position:absolute;
+  width: 46px; height: 46px;
+  border: 1px solid var(--gold);
+  opacity: .55;
+}
+.letter::before{ top: -1px; left: -1px; border-right:0; border-bottom:0; border-radius: 20px 0 0 0; }
+.letter::after{ bottom: -1px; right: -1px; border-left:0; border-top:0; border-radius: 0 0 20px 0; }
+
+.letter p{
+  font-size: clamp(1.02rem, 2.5vw, 1.22rem);
+  line-height: 1.95;
+  color: var(--txt);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+.letter p:last-child{ margin-bottom: 0; }
+.letter .signature{
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+  color: var(--rose-2);
+  text-align: right;
+  margin-top: 2rem;
+  text-shadow: 0 0 34px rgba(232,180,184,.35);
+}
+.letter .drop{
+  float: left;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: .78;
+  margin: .06em .14em 0 0;
+  color: var(--rose-3);
+}
+
+/* ============================================================
+   MOMENTOS (timeline)
+   ============================================================ */
+.timeline{
+  position: relative;
+  max-width: 640px;
+  margin: 3.5rem auto 0;
+  padding-left: 2.2rem;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 6px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+  opacity: .5;
+}
+.tl-item{
+  position: relative;
+  padding: 0 0 2.6rem 0;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left: -2.2rem; top: .55rem;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-2), var(--rose-3) 70%);
+  box-shadow: 0 0 0 4px rgba(183,110,121,.18), 0 0 22px rgba(212,175,55,.7);
+  animation: pulseDot 3.2s ease-in-out infinite;
+}
+.tl-item:nth-child(2)::before{ animation-delay: .5s; }
+.tl-item:nth-child(3)::before{ animation-delay: 1s; }
+.tl-item:nth-child(4)::before{ animation-delay: 1.5s; }
+@keyframes pulseDot{
+  0%,100%{ box-shadow: 0 0 0 4px rgba(183,110,121,.18), 0 0 22px rgba(212,175,55,.65); }
+  50%{ box-shadow: 0 0 0 10px rgba(183,110,121,.05), 0 0 34px rgba(212,175,55,1); }
+}
+.tl-date{
+  font-family: var(--sans);
+  font-size: .6rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .9;
+}
+.tl-title{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.6vw, 1.8rem);
+  margin: .35rem 0 .5rem;
+  color: var(--rose-1);
+}
+.tl-text{
+  font-size: clamp(.98rem, 2.3vw, 1.08rem);
+  line-height: 1.8;
+  color: var(--txt-dim);
+  font-weight: 300;
+}
+
+/* ============================================================
+   FINAL
+   ============================================================ */
+.finale{
+  text-align: center;
+  padding-bottom: clamp(5rem, 14vh, 9rem);
+}
+.finale .love{
+  font-family: var(--script);
+  font-size: clamp(3.4rem, 16vw, 9rem);
+  line-height: 1;
+  margin: 1rem 0;
+  filter: drop-shadow(0 0 44px rgba(212,175,55,.35));
+}
+.finale .love-sub{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3vw, 1.45rem);
+  color: var(--txt-dim);
+  max-width: 30ch;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.btn-spark{
+  margin-top: 2.6rem;
+  padding: 1rem 2.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212,175,55,.55);
+  background: linear-gradient(120deg, rgba(183,110,121,.18), rgba(212,175,55,.12));
+  color: var(--gold-2);
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .45s cubic-bezier(.2,.7,.2,1);
+  backdrop-filter: blur(8px);
+}
+.btn-spark:hover{
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px -18px rgba(212,175,55,.6),
+              inset 0 0 24px rgba(212,175,55,.14);
+  color: #fff;
+}
+
+footer{
+  text-align: center;
+  padding: 2.5rem 1rem 3rem;
+  font-family: var(--sans);
+  font-size: .58rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: rgba(185,163,160,.45);
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+.reveal{
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 1.05s cubic-bezier(.2,.7,.2,1),
+              transform 1.05s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible{ opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px){
+  .letter::before, .letter::after{ width: 32px; height: 32px; }
+  .timeline{ padding-left: 1.8rem; }
+  .tl-item::before{ left: -1.8rem; }
+  .scroll-hint{ display: none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+     transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal{ opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fx"></canvas>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="hero__kicker">31 · Diciembre</p>
+
+    <p class="hero__script">Para ti, mi amor</p>
+
+    <h1 class="hero__title gradient-text" id="heroTitle">Feliz Fin de Año</h1>
+
+    <p class="hero__sub">
+      Gracias por haber hecho de este año<br>
+      uno de los más bonito de mi vida.
+    </p>
+
+    <div class="scroll-hint">
+      Desliza
+      <span></span>
+    </div>
+  </header>
+
+  <!-- ================= CUENTA REGRESIVA ================= -->
+  <section id="countdown-section">
+    <h2 class="section-title gradient-text reveal">Se acaba el año</h2>
+    <div class="ornament reveal">✦</div>
+    <p class="section-lead reveal">Y todavía tengo mucho que agradecerte</p>
+
+    <div class="countdown reveal" id="countdown">
+      <div class="cd-unit">
+        <span class="cd-num" id="d">00</span>
+        <span class="cd-label">Días</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="h">00</span>
+        <span class="cd-label">Horas</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="m">00</span>
+        <span class="cd-label">Minutos</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="s">00</span>
+        <span class="cd-label">Segundos</span>
+      </div>
+    </div>
+
+    <p class="countdown-done gradient-text" id="countdownDone" style="display:none;">
+      ¡Feliz Año Nuevo, mi amor!
+    </p>
+  </section>
+
+  <!-- ================= CARTA ================= -->
+  <section>
+    <h2 class="section-title gradient-text reveal">Una carta para ti</h2>
+    <div class="ornament reveal">✦</div>
+
+    <div class="letter reveal">
+      <p>
+        <span class="drop">E</span>ste año se va, y con él se van los días
+        que pasé a tu lado… que fueron, sin duda, mis favoritos.
+      </p>
+      <p>
+        Gracias por cada risa que me regalaste sin darte cuenta, por las
+        conversaciones que se alargaban hasta que se hacía de madrugada,
+        por tu paciencia cuando yo no era tan fácil, y por tu forma de ser conmigo
+        Te agradezco por estar aqui conmigo.
+      </p>
+      <p>
+        No sé qué traiga el año que viene, pero sé con quién quiero
+        vivirlo. Y eso me basta para empezarlo con ganas.
+      </p>
+      <p>
+        Ojalá el próximo año nos encuentre igual de enamorados, pero
+        con más historias,nuevos lugares y más abrazos pendientes.
+      </p>
+      <p class="signature">Te amo.</p>
+    </div>
+  </section>
+
+  <!-- ================= MOMENTOS ================= -->
+  <section>
+    <h2 class="section-title gradient-text reveal">Nuestro año en momentos</h2>
+    <div class="ornament reveal">✦</div>
+
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <p class="tl-date">El inicio</p>
+        <h3 class="tl-title">Cuando todo empezó</h3>
+        <p class="tl-text">
+          Ese día en que todo era nuevo y no sabíamos que iba a
+          convertirse en lo mejor que me pasó.
+        </p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-date">Los planes</p>
+        <h3 class="tl-title">Las aventuras que vivimos</h3>
+        <p class="tl-text">
+          Las salidas improvisadas, los lugares que descubrimos
+          juntos y esas anécdotas que todavía nos hacen reír en nuestra memoria.
+        </p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-date">Lo cotidiano</p>
+        <h3 class="tl-title">Los días normales</h3>
+        <p class="tl-text">
+          Porque hasta un martes cualquiera se vuelve especial
+          cuando estás tú de mi lado.
+        </p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-date">Lo que viene</p>
+        <h3 class="tl-title">Todo lo que falta por vivir</h3>
+        <p class="tl-text">
+          Nuevos propósitos, nuevos lugares y una lista de cosas
+          que quiero hacer contigo y todavía no te he contado.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FINAL ================= -->
+  <section class="finale">
+    <div class="ornament reveal">✦</div>
+    <h2 class="love gradient-text reveal">Te amo</h2>
+    <p class="love-sub reveal">
+      Que el próximo año nos traiga todo lo que soñamos… y más.
+    </p>
+    <button class="btn-spark reveal" id="fireBtn">Celebrar ✦</button>
+  </section>
+
+</main>
+
+<footer>Hecho con todo mi amor · 2026</footer>
+
+<script>
+/* ============================================================
+   1) ANIMACIÓN DEL TÍTULO — letra por letra
+   ============================================================ */
+(function splitTitle(){
+  const el = document.getElementById('heroTitle');
+  const text = el.textContent.trim();
+  el.textContent = '';
+  [...text].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'ch' + (ch === ' ' ? ' space' : '');
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = (0.95 + i * 0.055) + 's';
+    el.appendChild(span);
+  });
+})();
+
+/* ============================================================
+   2) REVEAL ON SCROLL
+   ============================================================ */
+(function revealOnScroll(){
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting){
+        // pequeño escalonado entre hermanos visibles
+        entry.target.style.transitionDelay = (i * 90) + 'ms';
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  items.forEach(el => io.observe(el));
+})();
+
+/* ============================================================
+   3) CUENTA REGRESIVA
+   ============================================================ */
+(function countdown(){
+  const dEl = document.getElementById('d');
+  const hEl = document.getElementById('h');
+  const mEl = document.getElementById('m');
+  const sEl = document.getElementById('s');
+  const doneEl = document.getElementById('countdownDone');
+  const box = document.getElementById('countdown');
+
+  const pad = n => String(n).padStart(2, '0');
+
+  function targetDate(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 11, 31, 23, 59, 59);
+    // Si ya pasó el fin de año, apuntamos al siguiente
+    if (now > target) target = new Date(year + 1, 11, 31, 23, 59, 59);
+    return target;
+  }
+
+  let target = targetDate();
+  let prev = { d:'', h:'', m:'', s:'' };
+
+  function tickAnim(el){
+    el.classList.add('tick');
+    setTimeout(() => el.classList.remove('tick'), 280);
+  }
+
+  function update(){
+    const now = new Date();
+    let diff = target - now;
+
+    if (diff <= 0){
+      box.style.display = 'none';
+      doneEl.style.display = 'block';
+      doneEl.classList.add('is-visible');
+      if (!update.fired){ update.fired = true; launchShow(); }
+      // Reapuntar al siguiente fin de año tras 12s
+      clearInterval(timer);
+      setTimeout(() => { target = targetDate(); box.style.display = ''; doneEl.style.display = 'none'; timer = setInterval(update, 1000); }, 12000);
+      return;
+    }
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const mins = Math.floor(diff / 60000) % 60;
+    const secs = Math.floor(diff / 1000) % 60;
+
+    const vals = { d: pad(days), h: pad(hours), m: pad(mins), s: pad(secs) };
+
+    if (vals.d !== prev.d){ dEl.textContent = vals.d; if(prev.d) tickAnim(dEl); }
+    if (vals.h !== prev.h){ hEl.textContent = vals.h; if(prev.h) tickAnim(hEl); }
+    if (vals.m !== prev.m){ mEl.textContent = vals.m; if(prev.m) tickAnim(mEl); }
+    if (vals.s !== prev.s){ sEl.textContent = vals.s; if(prev.s) tickAnim(sEl); }
+
+    prev = vals;
+  }
+
+  update();
+  let timer = setInterval(update, 1000);
+})();
+
+/* ============================================================
+   4) CANVAS: polvo dorado flotante + fuegos artificiales
+   ============================================================ */
+const canvas = document.getElementById('fx');
+const ctx = canvas.getContext('2d');
+
+let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+function resize(){
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width  = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  buildDust();
+}
+window.addEventListener('resize', resize);
+
+/* --- Polvo dorado --- */
+let dust = [];
+function buildDust(){
+  const count = Math.round(Math.min(90, Math.max(30, W / 16)));
+  dust = Array.from({ length: count }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.7 + 0.5,
+    vx: (Math.random() - 0.5) * 0.16,
+    vy: -(Math.random() * 0.32 + 0.08),
+    a: Math.random() * 0.55 + 0.15,
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.018 + 0.006,
+    hue: Math.random() < 0.45 ? 'gold' : 'rose'
+  }));
+}
+
+/* --- Fuegos artificiales --- */
+let sparks = [];
+
+function createBurst(x, y, count = 60, power = 5.2){
+  const palette = [
+    [247, 231, 227], // rosa claro
+    [232, 180, 184], // rosa
+    [183, 110, 121], // oro rosa
+    [212, 175, 55],  // oro
+    [245, 230, 184]  // oro pálido
+  ];
+  const baseColor = palette[Math.floor(Math.random() * palette.length)];
+
+  for (let i = 0; i < count; i++){
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+    const speed = (Math.random() * 0.7 + 0.35) * power;
+    const c = Math.random() < 0.72 ? baseColor : palette[Math.floor(Math.random() * palette.length)];
+    sparks.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: Math.random() * 0.011 + 0.010,
+      size: Math.random() * 1.8 + 0.9,
+      color: c,
+      trail: []
+    });
+  }
+}
+
+function launchShow(){
+  let i = 0;
+  const total = 7;
+  const shoot = () => {
+    const x = W * (0.15 + Math.random() * 0.7);
+    const y = H * (0.12 + Math.random() * 0.38);
+    createBurst(x, y, 70, 5.6);
+    i++;
+    if (i < total) setTimeout(shoot, 420 + Math.random() * 320);
+  };
+  shoot();
+}
+
+/* --- Loop principal --- */
+function animate(){
+  ctx.clearRect(0, 0, W, H);
+
+  /* Polvo */
+  for (const p of dust){
+    p.x += p.vx;
+    p.y += p.vy;
+    p.phase += p.speed;
+
+    if (p.y < -12){ p.y = H + 10; p.x = Math.random() * W; }
+    if (p.x < -12) p.x = W + 10;
+    if (p.x > W + 12) p.x = -10;
+
+    const twinkle = 0.55 + Math.sin(p.phase) * 0.45;
+    const alpha = p.a * twinkle;
+
+    ctx.beginPath();
+    if (p.hue === 'gold'){
+      ctx.fillStyle = `rgba(245, 230, 184, ${alpha})`;
+      ctx.shadowColor = 'rgba(212, 175, 55, 0.9)';
+    } else {
+      ctx.fillStyle = `rgba(240, 195, 200, ${alpha})`;
+      ctx.shadowColor = 'rgba(232, 180, 184, 0.9)';
+    }
+    ctx.shadowBlur = 10;
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+
+  /* Chispas de fuegos artificiales */
+  for (let i = sparks.length - 1; i >= 0; i--){
+    const s = sparks[i];
+
+    s.trail.push({ x: s.x, y: s.y });
+    if (s.trail.length > 7) s.trail.shift();
+
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.045;      // gravedad
+    s.vx *= 0.985;      // fricción
+    s.vy *= 0.985;
+    s.life -= s.decay;
+
+    if (s.life <= 0){
+      sparks.splice(i, 1);
+      continue;
+    }
+
+    const [r, g, b] = s.color;
+    const a = Math.max(0, s.life) * 0.95;
+
+    // estela
+    for (let t = 0; t < s.trail.length; t++){
+      const pt = s.trail[t];
+      const ta = (t / s.trail.length) * a * 0.35;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${r},${g},${b},${ta})`;
+      ctx.arc(pt.x, pt.y, s.size * (t / s.trail.length) * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // núcleo
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+    ctx.shadowColor = `rgba(${r},${g},${b},0.9)`;
+    ctx.shadowBlur = 14;
+    ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+/* ============================================================
+   5) DISPARADORES DE FUEGOS ARTIFICIALES
+   ============================================================ */
+document.getElementById('fireBtn').addEventListener('click', () => {
+  launchShow();
+});
+
+// Un pequeño estallido al entrar en la sección final
+(function finaleBurst(){
+  const finale = document.querySelector('.finale');
+  let done = false;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !done){
+        done = true;
+        setTimeout(() => createBurst(W * 0.5, H * 0.42, 90, 6.4), 350);
+        setTimeout(() => createBurst(W * 0.28, H * 0.32, 60, 5), 900);
+        setTimeout(() => createBurst(W * 0.72, H * 0.36, 60, 5), 1350);
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(finale);
+})();
+
+// Click en cualquier parte del hero → mini estallido
+document.querySelector('.hero').addEventListener('click', (e) => {
+  if (e.target.closest('a, button')) return;
+  createBurst(e.clientX, e.clientY, 34, 4.2);
+});
+</script>
+</body>
+</html>
